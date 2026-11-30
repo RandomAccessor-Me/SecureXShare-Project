@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureXShare | Create Account</title>
+    <link rel="dashboard">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080f20;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 85px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e2b43;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .brand-icon {
+            font-size: 32px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-subtitle {
+            display: block;
+            color: #8996ad;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .nav-status {
+            color: #a8b6cb;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            min-height: calc(100vh - 145px);
+            margin: auto;
+            padding: 55px 35px;
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: #60a5fa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        .hero-section h1 {
+            font-size: clamp(38px, 5vw, 55px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: #9aa9c0;
+            line-height: 1.8;
+            max-width: 470px;
+            font-size: 14px;
+        }
+
+        .feature-list {
+            margin-top: 35px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: #142642;
+            color: #60a5fa;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .feature-item h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            font-size: 12px;
+            color: #8996ad;
+        }
+
+        .security-note {
+            margin-top: 35px;
+            color: #8fa5c3;
+            font-size: 11px;
+        }
+
+        .signup-section {
+            width: 100%;
+        }
+
+        .signup-card {
+            background: #101b30;
+            border: 1px solid #253752;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .signup-shield {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .login-label {
+            color: #60a5fa;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .card-header h2 {
+            font-size: 25px;
+            margin: 12px 0 9px;
+        }
+
+        .card-header p {
+            font-size: 12px;
+            color: #8fa0b9;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #dce6f5;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #344660;
+            background: #0b1426;
+            border-radius: 9px;
+            padding: 0 13px;
+            transition: border 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #60a5fa;
+        }
+
+        .input-icon {
+            color: #7f9bbd;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 46px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            min-width: 0;
+        }
+
+        input::placeholder {
+            color: #687991;
+        }
+
+        .toggle-password {
+            background: none;
+            border: none;
+            color: #60a5fa;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .password-hint {
+            color: #8293ac;
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .signup-button {
+            width: 100%;
+            height: 49px;
+            background: linear-gradient(90deg, #2563eb, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .signup-button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .signup-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .form-message.visible {
+            display: block;
+        }
+
+        .form-message.error {
+            background: #451e2a;
+            color: #fca5a5;
+        }
+
+        .form-message.success {
+            background: #123a2c;
+            color: #86efac;
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .login-divider span {
+            height: 1px;
+            background: #293950;
+            flex: 1;
+        }
+
+        .login-divider p {
+            color: #71839e;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .login-text {
+            text-align: center;
+            color: #9baac0;
+            font-size: 12px;
+        }
+
+        .login-text a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+        .security-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 10px;
+            color: #7e91ab;
+        }
+
+        .page-footer {
+            min-height: 60px;
+            border-top: 1px solid #1e2b43;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #788ba5;
+            font-size: 10px;
+        }
+
+        @media(max-width: 850px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                max-width: 550px;
+            }
+
+            .hero-section {
+                text-align: center;
+            }
+
+            .hero-description {
+                margin: auto;
+            }
+
+            .feature-list {
+                text-align: left;
+                max-width: 400px;
+                margin: 30px auto;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .nav-status {
+                display: none;
+            }
+
+            .main-container {
+                padding: 35px 17px;
+            }
+
+            .signup-card {
+                padding: 25px 19px;
+            }
+
+            .page-footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+            <span class="brand-name">SecureXShare</span>
+            <span class="brand-subtitle">
+                Secure File Transfer & Monitoring
+            </span>
+        </div>
+    </a>
+
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        Security-focused file sharing
+    </div>
+</header>
+
+<main class="main-container">
+
+    <section class="hero-section">
+
+        <div class="eyebrow">
+            YOUR FILES. YOUR CONTROL.
+        </div>
+
+        <h1>
+            Join the<br>
+            <span class="gradient-text">SecureXShare.</span>
+        </h1>
+
+        <p class="hero-description">
+            Create your account and experience secure file sharing
+            with activity monitoring, file integrity verification
+            and greater visibility into file movement.
+        </p>
+
+        <div class="feature-list">
+
+            <div class="feature-item">
+                <div class="feature-icon">↗</div>
+                <div>
+                    <h3>Secure File Transfers</h3>
+                    <p>Share files through your secure workspace.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">⌁</div>
+                <div>
+                    <h3>Activity Monitoring</h3>
+                    <p>Monitor recorded file activity and alerts.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div>
+                    <h3>File Integrity Checks</h3>
+                    <p>Verify file integrity using cryptographic hashes.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="security-note">
+            ◆ Built with confidentiality and file integrity in mind.
+        </div>
+
+    </section>
+
+    <section class="signup-section">
+
+        <div class="signup-card">
+
+            <div class="card-header">
+                <div class="signup-shield">🛡️</div>
+
+                <div class="login-label">CREATE SECURE ACCOUNT</div>
+
+                <h2>Create your account</h2>
+
+                <p>
+                    Register to access your SecureXShare workspace.
+                </p>
+            </div>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">♙</span>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Choose a username"
+                            autocomplete="username"
+                            minlength="3"
+                            maxlength="50"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">♙</span>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >Show</button>
+                    </div>
+
+                    <p class="password-hint">
+                        Minimum 8 characters.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="signup-button"
+                    id="submitButton"
+                >
+                    Create Account →
+                </button>
+
+                <p
+                    id="formMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <div class="login-divider">
+                <span></span>
+                <p>SECUREXSHARE</p>
+                <span></span>
+            </div>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="index.html">Sign in</a>
+            </p>
+
+        </div>
+
+        <div class="security-footer">
+            🔒 Your workspace starts here
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="page-footer">
+    <span>© 2026 SecureXShare</span>
+    <span>Security in every transfer. Visibility in every action.</span>
+</footer>
+
+<script>
+    // Existing Flask backend
+    const API_URL = "http://127.0.0.1:5000";
+
+    const signupForm = document.getElementById("signupForm");
+    const submitButton = document.getElementById("submitButton");
+    const formMessage = document.getElementById("formMessage");
+
+    // Show / hide password
+    document.querySelectorAll(".toggle-password").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(button.dataset.target);
+
+            const show = input.type === "password";
+
+            input.type = show ? "text" : "password";
+            button.textContent = show ? "Hide" : "Show";
+        });
+    });
+
+    function showMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.className = "form-message visible " + type;
+    }
+
+    signupForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        formMessage.className = "form-message";
+
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (username.length < 3) {
+            showMessage("Username must contain at least 3 characters.", "error");
+            return;
+        }
+
+        if (password.length < 8) {
+            showMessage("Password must contain at least 8 characters.", "error");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showMessage("Passwords do not match.", "error");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Creating Account...";
+
+        try {
+            const response = await fetch(API_URL + "/api/register", {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    email: email,
+                    password: password
+                })
+            });
+
+            let data;
+
+            try {
+                data = await response.json();
+            } catch {
+                throw new Error(
+                    "The server returned an invalid response. Check your Flask backend."
+                );
+            }
+
+            if (!response.ok) {
+                showMessage(
+                    data.error || "Registration failed. Please try again.",
+                    "error"
+                );
+                return;
+            }
+
+            showMessage(
+                "Account created successfully! Redirecting you to sign in...",
+                "success"
+            );
+
+            signupForm.reset();
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1800);
+
+        } catch (error) {
+            showMessage(
+                error.message.includes("Failed to fetch")
+                    ? "Cannot connect to the backend. Make sure Flask is running."
+                    : error.message,
+                "error"
+            );
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Create Account →";
+        }
+    });
+</script>
+
+</body>
+</html>

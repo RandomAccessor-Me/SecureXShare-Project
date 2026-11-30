@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SecureXShare demo file transfer dashboard"/>
+    <title>SecureXShare — Security dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"/>
+    <link rel="stylesheet" href="Dashboard.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      defer></script>
+    <script src="Dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="SecureXShare home">
+            <span class="brand-mark">⌑</span>
+            <span>SecureX<span class="brand-light">Share</span></span></a>
+        <div class="workspace-label">WORKSPACE <span>DEMO</span></div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"
+            ><span class="nav-icon">◫</span>Overview</a
+          >
+          <a class="nav-link" href="#activity">
+            <span class="nav-icon">⇄</span>Transfers
+            <b class="nav-count">4</b></a
+          >
+          <a class="nav-link" href="#activity"
+            ><span class="nav-icon">▤</span>File activity</a
+          >
+          <a class="nav-link" href="#alerts"
+            ><span class="nav-icon">♧</span>Security alerts
+            <b class="nav-count alert-count">2</b></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="storage-card">
+            <div class="storage-head">
+              <span>Demo storage</span><span>68%</span>
+            </div>
+            <div class="progress"><i></i></div>
+            <small>680 GB of 1 TB used</small>
+          </div>
+          <a class="nav-link" href="#settings"
+            ><span class="nav-icon">⚙</span>Settings</a
+          >
+          <div class="profile">
+            <div class="avatar">AD</div>
+            <div><strong>Alex Demo</strong><small>Workspace admin</small></div>
+            <span class="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Toggle navigation"
+          >
+            ☰
+          </button>
+          <div class="breadcrumb">
+            Workspace <span>/</span> <strong>Overview</strong>
+          </div>
+          <div class="top-actions">
+            <span class="demo-pill"><i></i> DEMO DATA</span
+            ><button
+              class="icon-button"
+              aria-label="Notifications"
+              title="Demo notifications"
+            >
+              ♧<em></em>
+            </button>
+            <div class="avatar small-avatar">AD</div>
+          </div>
+        </header>
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">TUESDAY, OCTOBER 28, 2026</p>
+            <h1>Security overview</h1>
+            <p class="subheading">
+              A clear view of your file transfer activity.
+            </p>
+          </div>
+          <button id="exportButton" class="button secondary">
+            ↓ <span>Export report</span>
+          </button>
+        </section>
+        <section class="kpi-grid" aria-label="Demo metrics">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Total transfers</span><span class="kpi-icon cyan">⇄</span>
+            </div>
+            <div class="kpi-value">1,284</div>
+            <div class="kpi-foot">
+              <span class="positive">↗ 12.8%</span
+              ><span>vs. previous 30 days</span>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Data transferred</span><span class="kpi-icon blue">▤</span>
+            </div>
+            <div class="kpi-value">846.2 <small>GB</small></div>
+            <div class="kpi-foot">
+              <span class="positive">↗ 8.2%</span
+              ><span>vs. previous 30 days</span>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Successful transfers</span
+              ><span class="kpi-icon green">✓</span>
+            </div>
+            <div class="kpi-value">98.6<small>%</small></div>
+            <div class="kpi-foot">
+              <span class="positive">↗ 0.4%</span
+              ><span>vs. previous 30 days</span>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Security alerts</span><span class="kpi-icon orange">♧</span>
+            </div>
+            <div class="kpi-value" id="alertMetric">02</div>
+            <div class="kpi-foot">
+              <span class="attention">2 need review</span
+              ><span>in the last 30 days</span>
+            </div>
+          </article>
+        </section>
+        <section class="charts-grid">
+          <article class="panel activity-chart">
+            <div class="panel-heading">
+              <div>
+                <h2>Transfer activity</h2>
+                <p>
+                  Daily file transfers over time
+                  <span class="demo-tag">DEMO</span>
+                </p>
+              </div>
+              <select id="rangeSelect" aria-label="Chart time range">
+                <option value="7">Last 7 days</option>
+                <option value="30" selected>Last 30 days</option>
+                <option value="90">Last 90 days</option>
+              </select>
+            </div>
+            <div class="chart-area">
+              <canvas
+                id="activityChart"
+                aria-label="Line chart of daily transfer activity"
+                role="img"
+              ></canvas>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot cyan-dot"></i>Uploads</span
+              ><span><i class="legend-dot blue-dot"></i>Downloads</span>
+            </div>
+          </article>
+          <article class="panel status-chart">
+            <div class="panel-heading">
+              <div>
+                <h2>Transfer status</h2>
+                <p>Outcome breakdown <span class="demo-tag">DEMO</span></p>
+              </div>
+              <button class="more-button" aria-label="More status options">
+                ···
+              </button>
+            </div>
+            <div class="doughnut-wrap">
+              <canvas
+                id="statusChart"
+                aria-label="Doughnut chart of transfer status"
+                role="img"
+              ></canvas>
+              <div class="doughnut-center">
+                <strong>1,284</strong><small>Total</small>
+              </div>
+            </div>
+            <div class="status-legend">
+              <span
+                ><i class="legend-dot cyan-dot"></i>Completed <b>1,166</b></span
+              ><span
+                ><i class="legend-dot orange-dot"></i>Pending <b>78</b></span
+              ><span><i class="legend-dot red-dot"></i>Failed <b>40</b></span>
+            </div>
+          </article>
+        </section>
+        <section class="lower-grid" id="activity">
+          <article class="panel files-panel">
+            <div class="panel-heading table-heading">
+              <div>
+                <h2>Recent file activity</h2>
+                <p>
+                  Latest transfer records
+                  <span class="demo-tag">SAMPLE RECORDS</span>
+                </p>
+              </div>
+              <a class="text-link" href="#activity">View all <span>→</span></a>
+            </div>
+            <div class="table-controls">
+              <label class="search-box"
+                ><span>⌕</span
+                ><input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search files or users"
+                  aria-label="Search files or users" /></label
+              ><select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>FILE NAME</th>
+                    <th>USER</th>
+                    <th>TYPE</th>
+                    <th>DATE</th>
+                    <th>SIZE</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="activityRows"></tbody>
+              </table>
+              <div id="emptyState" class="empty-state" hidden>
+                No demo records match your search.
+              </div>
+            </div>
+          </article>
+          <article class="panel alerts-panel" id="alerts">
+            <div class="panel-heading">
+              <div>
+                <h2>Security alerts</h2>
+                <p>Items to review <span class="demo-tag">DEMO</span></p>
+              </div>
+              <span class="live-indicator"><i></i> SAMPLE</span>
+            </div>
+            <div class="alert-list" id="alertList">
+              <div class="alert-item" data-alert="1">
+                <span class="alert-symbol warning">!</span>
+                <div class="alert-copy">
+                  <strong>Unusual download volume</strong>
+                  <p>Multiple large files · 10:42 AM</p>
+                  <button class="review-button">Mark as reviewed</button>
+                </div>
+                <span class="alert-severity medium">MEDIUM</span>
+              </div>
+              <div class="alert-item" data-alert="2">
+                <span class="alert-symbol danger">↗</span>
+                <div class="alert-copy">
+                  <strong>External sharing detected</strong>
+                  <p>External recipient · 9:18 AM</p>
+                  <button class="review-button">Mark as reviewed</button>
+                </div>
+                <span class="alert-severity high">HIGH</span>
+              </div>
+              <div class="all-clear" id="allClear" hidden>
+                ✓ All demo alerts reviewed
+              </div>
+            </div>
+            <a class="text-link alerts-link" href="#alerts"
+              >View alert history <span>→</span></a
+            >
+          </article>
+        </section>
+        <footer class="footer-note">
+          <span
+            >SecureXShare <span class="footer-separator">·</span> Dashboard
+            preview</span
+          ><span
+            >All figures and activity shown are illustrative demo data.</span
+          >
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
