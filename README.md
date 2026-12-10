@@ -1,162 +1,252 @@
 # SecureXShare
 
-### Secure File Transfer Monitoring System
+### Secure File Sharing and Security Monitoring Platform
 
-SecureXShare is a cybersecurity-focused application designed to monitor file transfers, detect unauthorized file movements, and verify file integrity.
+SecureXShare is a web-based secure file-sharing and monitoring platform designed to provide controlled file transfers, user access management, activity tracking, and administrative security monitoring.
 
-The project aims to improve data confidentiality, visibility, and security by maintaining file activity logs and identifying suspicious file operations.
+The project aims to provide organizations with a centralized environment to manage file sharing while improving visibility into user activities and security-related events.
 
-## Project Objectives
+---
 
-- Monitor file transfer activities.
-- Detect unauthorized file movements.
-- Verify file integrity using cryptographic hashing.
-- Generate alerts for security policy violations.
-- Maintain audit logs and security reports.
-- Improve visibility into file movement across systems.
+## 1. Project Objectives
 
-## Key Features
+- Enable secure and controlled file sharing between registered users.
+- Implement Role-Based Access Control (RBAC).
+- Provide organization and membership management.
+- Maintain activity logs for auditing and monitoring.
+- Monitor file-transfer activities and agent status through backend APIs.
+- Provide an alert-management framework for security-related events.
+- Offer centralized dashboards for users and administrators.
 
-### 1. Secure File Transfer
+## 2. Key Features
 
-Provides a platform for uploading and downloading files.
+### User Authentication
+- User registration and login.
+- Password hashing.
+- Session-based authentication.
+- CSRF protection.
+- User-specific access to protected resources.
 
-### 2. File Activity Monitoring
+### Role-Based Access Control (RBAC)
+SecureXShare supports different access levels:
 
-Records file-related activities to improve visibility and accountability.
+- **User:** Access file transfers and personal activity.
+- **Admin:** Manage permitted organizational activities and monitor users.
+- **Super Admin:** Access centralized administrative and monitoring functionality.
 
-### 3. File Integrity Verification
+### Secure File Transfer
+- Upload files.
+- Send files to registered users.
+- View incoming and outgoing transfers.
+- Track transfer history.
+- Download received files.
+- Cancel eligible transfers.
 
-Uses SHA-256 hashing to verify whether file contents have been modified.
+### Organization and Membership Management
+- Organization-based user management.
+- Membership request workflow.
+- Administrative membership approval and management.
+- Unique organization and user identification.
 
-### 4. Unauthorized File Movement Detection
+### File Activity Monitoring
+- Track file-transfer activities.
+- View transfer history.
+- Monitor incoming and outgoing transfers.
+- Filter and search activity records.
+- Export activity information to CSV.
 
-Aims to identify suspicious or unauthorized file movement.
+### Security Monitoring and Alerts
+- Centralized activity logging.
+- Security-event monitoring framework.
+- Agent event reporting API.
+- Agent heartbeat API.
+- Agent status monitoring endpoints.
+- Alert-management framework for security-related events.
 
-### 5. Security Alerts
+*Note: Actual detection coverage depends on which event types and monitoring sources have been connected and tested.*
 
-Provides alerts for detected policy violations.
+### Dashboards
+The platform includes dashboard sections for:
 
-### 6. Audit Logs
+- Overview
+- File Transfers
+- File Activity
+- Security Alerts
+- System Status
+- Network Monitor
 
-Maintains activity records for security analysis and auditing.
+## 3. Technology Stack
 
-## Technology Stack
+| Component | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Database | SQLite |
+| ORM | Flask-SQLAlchemy |
+| Authentication | Flask-Login |
+| Security | Password Hashing, CSRF Protection |
+| API | REST APIs |
+| Frontend | HTML5, CSS3, JavaScript |
+| Cross-Origin Requests | Flask-CORS |
+| Version Control | Git and GitHub |
 
-| Component               | Technology            |
-| ----------------------- | --------------------- |
-| Frontend                | HTML, CSS, JavaScript |
-| Backend                 | Python, Flask         |
-| Database                | SQLite                |
-| Authentication          | Flask-Login, Werkzeug |
-| File Integrity          | SHA-256               |
-| Development Environment | Visual Studio Code    |
-
-## Project Structure
+## 4. Project Structure
 
 ```text
 SecureXShare/
 │
-├── frontend/
-│   ├── index.html
-│   ├── signup.html
-│   ├── signup.js
-│   ├── index.css
-│   └── dashboard.html
-│
-├── backend/
+├── Backend/
 │   ├── app.py
-│   └── uploads/
+│   ├── migrate_user_id.py
+│   └── -- SQLite.sql
+│
+├── Frontend/
+│   ├── index.html
+│   ├── sign_in.html
+│   ├── Dashboard.html
+│   ├── Dashboard.css
+│   ├── Dashboard.js
+│   ├── file_activity.html
+│   ├── file_activity.css
+│   ├── file_activity.js
+│   ├── file_transfers.html
+│   ├── file_transfers.css
+│   └── file_transfers.js
 │
 ├── .gitignore
 └── README.md
 ```
 
-_Adjust this structure to match your actual project files._
-
-## Installation and Setup
+## 5. Installation and Setup
 
 ### Prerequisites
-
-- Python 3.x
+- Python 3.10 or later
 - Git
-- Visual Studio Code
+- Visual Studio Code (recommended)
+- A modern web browser
 
-### Step 1: Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/SecureXShare.git
-```
-
-### Step 2: Navigate to the project
+### Step 1: Clone the Repository
 
 ```bash
+git clone https://github.com/YOUR-USERNAME/SecureXShare.git
 cd SecureXShare
 ```
 
-### Step 3: Create a virtual environment
+Replace `YOUR-USERNAME` with your GitHub username and adjust the repository name if necessary.
+
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Step 4: Activate the environment
-
-Windows:
+Activate it on Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-### Step 5: Install dependencies
+### Step 3: Install Dependencies
+
+Install the required packages:
 
 ```bash
-pip install flask flask-cors flask-sqlalchemy flask-login werkzeug
+pip install Flask Flask-SQLAlchemy Flask-Login Flask-CORS Flask-WTF Flask-Limiter
 ```
 
-### Step 6: Start the backend
-
-Navigate to the backend folder if `app.py` is located there:
+If a `requirements.txt` file is added to the repository, use:
 
 ```bash
-cd backend
+pip install -r requirements.txt
+```
+
+### Step 4: Configure Environment Variables
+
+Configure the required Flask secret key and other environment-specific settings.
+
+Do not commit real credentials, secret keys, or private configuration files to GitHub.
+
+### Step 5: Start the Backend
+
+```bash
+cd Backend
 python app.py
 ```
 
-### Step 7: Open the frontend
+The Flask backend is expected to run at:
 
-Open `frontend/index.html` using VS Code Live Server.
+```text
+http://127.0.0.1:5000
+```
 
-Make sure the backend is running before testing registration, login, and file operations.
+### Step 6: Start the Frontend
 
-## Security Considerations
+Open the `Frontend` folder using Visual Studio Code and launch `index.html` using Live Server.
 
-- Password hashing for account security.
-- SHA-256 file integrity verification.
-- File activity logging.
-- Protection against unauthorized file access.
-- Secure handling of uploaded files.
+The frontend and backend should use compatible local origins and the configured CORS settings.
 
-## Project Motivation
+## 6. Important API Endpoints
 
-Unauthorized file transfers, malicious file modifications, and data leakage are important cybersecurity concerns.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/register` | Register a user |
+| POST | `/api/login` | Authenticate a user |
+| POST | `/api/logout` | Log out |
+| GET | `/api/health` | Backend health check |
+| POST | `/api/files/upload` | Upload a file |
+| POST | `/api/transfers/send` | Send a file |
+| GET | `/api/transfers/received` | View received transfers |
+| GET | `/api/transfers/sent` | View sent transfers |
+| GET | `/api/transfers/history` | View transfer history |
+| POST | `/api/agent/events` | Report agent events |
+| POST | `/api/agent/heartbeat` | Report agent heartbeat |
+| GET | `/api/admin/agent/events` | View agent events |
+| GET | `/api/admin/agent/statistics` | View agent statistics |
+| GET | `/api/admin/agent/status` | View agent status |
 
-SecureXShare aims to address these challenges by combining file transfer functionality, activity monitoring, and integrity verification in one application.
+Protected endpoints require the appropriate authenticated session and role permissions.
 
-## Future Enhancements
+## 7. Security Considerations
 
-- Windows filesystem monitoring agent.
-- Real-time file movement detection.
-- Advanced security alerting.
-- USB file transfer monitoring.
-- Network share monitoring.
-- Cloud file movement monitoring.
-- Advanced security dashboards and reports.
+SecureXShare incorporates several application-level security practices:
 
-## Project Status
+- Password hashing instead of storing plaintext passwords.
+- Session-based authentication.
+- CSRF protection for protected requests.
+- Role-based authorization.
+- Server-side API validation.
+- Activity logging for auditing.
+- Controlled file-transfer operations.
 
-Currently under development.
+The platform is an ongoing academic project. A complete production security assessment, including file encryption, malware scanning, penetration testing, and deployment hardening, should be performed before production use.
 
-## License
+## 8. Current Project Status
 
-This project is developed for educational and cybersecurity learning purposes.
+**Development status: Partially implemented / under development.**
+
+Core application functionality includes authentication, file-transfer workflows, membership management, activity logging, and administrative monitoring APIs.
+
+Further development and testing are required to complete and validate all monitoring, alert-detection, and security features.
+
+## 9. Future Enhancements
+
+- End-to-end file encryption.
+- Multi-factor authentication (MFA).
+- Malware scanning for uploaded files.
+- Advanced anomaly detection.
+- Expanded security alert detection and automated triage.
+- Integration with SIEM platforms.
+- Enhanced network monitoring.
+- Comprehensive audit reporting.
+- Production deployment and penetration testing.
+
+## 10. Academic Project
+
+**Project Name:** SecureXShare – Secure File Sharing and Security Monitoring Platform
+
+**Project Type:** Final Year Academic Project
+
+**Domain:** Cybersecurity, Secure File Transfer, Blue Team Security Monitoring
+
+---
+
+*SecureXShare — Making organizational file sharing more controlled, visible, and secure.*
