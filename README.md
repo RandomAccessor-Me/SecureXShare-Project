@@ -1,4 +1,4 @@
-# 🛡️ SecureXShare
+# SecureXShare
 
 ### Secure File Transfer Monitoring System
 
@@ -6,7 +6,7 @@ SecureXShare is a cybersecurity-focused application designed to monitor file tra
 
 The project aims to improve data confidentiality, visibility, and security by maintaining file activity logs and identifying suspicious file operations.
 
-## 🚀 Project Objectives
+## Project Objectives
 
 - Monitor file transfer activities.
 - Detect unauthorized file movements.
@@ -15,7 +15,7 @@ The project aims to improve data confidentiality, visibility, and security by ma
 - Maintain audit logs and security reports.
 - Improve visibility into file movement across systems.
 
-## ✨ Key Features
+## Key Features
 
 ### 1. Secure File Transfer
 
@@ -41,7 +41,7 @@ Provides alerts for detected policy violations.
 
 Maintains activity records for security analysis and auditing.
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Component               | Technology            |
 | ----------------------- | --------------------- |
@@ -52,7 +52,7 @@ Maintains activity records for security analysis and auditing.
 | File Integrity          | SHA-256               |
 | Development Environment | Visual Studio Code    |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 SecureXShare/
@@ -74,7 +74,7 @@ SecureXShare/
 
 _Adjust this structure to match your actual project files._
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
 
@@ -129,7 +129,7 @@ Open `frontend/index.html` using VS Code Live Server.
 
 Make sure the backend is running before testing registration, login, and file operations.
 
-## 🔐 Security Considerations
+## Security Considerations
 
 - Password hashing for account security.
 - SHA-256 file integrity verification.
@@ -137,13 +137,13 @@ Make sure the backend is running before testing registration, login, and file op
 - Protection against unauthorized file access.
 - Secure handling of uploaded files.
 
-## 🎯 Project Motivation
+## Project Motivation
 
 Unauthorized file transfers, malicious file modifications, and data leakage are important cybersecurity concerns.
 
 SecureXShare aims to address these challenges by combining file transfer functionality, activity monitoring, and integrity verification in one application.
 
-## 🚧 Future Enhancements
+## Future Enhancements
 
 - Windows filesystem monitoring agent.
 - Real-time file movement detection.
@@ -153,10 +153,10 @@ SecureXShare aims to address these challenges by combining file transfer functio
 - Cloud file movement monitoring.
 - Advanced security dashboards and reports.
 
-## 👨‍💻 Project Status
+## Project Status
 
 Currently under development.
 
-## 📜 License
+## License
 
 This project is developed for educational and cybersecurity learning purposes.

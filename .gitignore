@@ -1,26 +1,43 @@
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 venv/
 .venv/
+env/
 
-# Environment secrets
+# Environment variables and secrets
 .env
 .env.*
+!.env.example
+instance/
+secrets.py
 
-# Database
+# Database files
 *.db
 *.sqlite
 *.sqlite3
 
-# Uploaded files
-backend/uploads/*
-!backend/uploads/.gitkeep
+# Uploaded files and private data
+uploads/
+storage/
+private_uploads/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
 # Logs
 *.log
 
-# IDE
-.vscode/
-.idea/
+# Database project files
+*.sqbpro
+
+# Local database backups
+*.bak
+*.backup
+
+# Sensitive configuration
+config.local.py

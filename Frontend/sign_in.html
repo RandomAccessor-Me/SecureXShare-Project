@@ -1,347 +1,375 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SecureXShare | Secure File Transfer</title>
-    <link rel="stylesheet" href="sign_in.css">
+    <link rel="stylesheet" href="sign_in.css" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-<body>
-
-<header class="navbar">
-    <a href="#" class="brand">
+  <body>
+    <header class="navbar">
+      <a href="#" class="brand">
         <div class="brand-icon">🛡</div>
         <div class="brand-text">
-            <span class="brand-name">SecureXShare</span>
-            <span class="brand-subtitle">Secure File Transfer & Monitoring</span>
+          <span class="brand-name">SecureXShare</span>
+          <span class="brand-subtitle">Secure File Transfer & Monitoring</span>
         </div>
-    </a>
+      </a>
 
-    <div class="nav-status">
+      <div class="nav-status">
         <span class="status-dot"></span>
         Security-focused file sharing
-    </div>
-</header>
+      </div>
+    </header>
 
-<main class="main-container">
-
-    <section class="hero-section">
+    <main class="main-container">
+      <section class="hero-section">
         <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            YOUR FILES. YOUR CONTROL.
+          <span class="eyebrow-dot"></span>
+          YOUR FILES. YOUR CONTROL.
         </div>
 
         <h1>
-            Welcome to<br>
-            <span class="gradient-text">SecureXShare.</span>
+          Welcome to<br />
+          <span class="gradient-text">SecureXShare.</span>
         </h1>
 
         <p class="hero-description">
-            Transfer files with confidence. Monitor file activity,
-            verify integrity, and keep your digital workspace organized
-            with a security-focused file sharing platform.
+          Transfer files with confidence. Monitor file activity, verify
+          integrity, and keep your digital workspace organized with a
+          security-focused file sharing platform.
         </p>
 
         <div class="feature-list">
-            <div class="feature-item">
-                <div class="feature-icon">↗</div>
-                <div>
-                    <h3>Secure File Transfers</h3>
-                    <p>A streamlined interface for sharing files.</p>
-                </div>
+          <div class="feature-item">
+            <div class="feature-icon">↗</div>
+            <div>
+              <h3>Secure File Transfers</h3>
+              <p>A streamlined interface for sharing files.</p>
             </div>
+          </div>
 
-            <div class="feature-item">
-                <div class="feature-icon">⌁</div>
-                <div>
-                    <h3>Activity Monitoring</h3>
-                    <p>Keep track of recorded file activity and alerts.</p>
-                </div>
+          <div class="feature-item">
+            <div class="feature-icon">⌁</div>
+            <div>
+              <h3>Activity Monitoring</h3>
+              <p>Keep track of recorded file activity and alerts.</p>
             </div>
+          </div>
 
-            <div class="feature-item">
-                <div class="feature-icon">✓</div>
-                <div>
-                    <h3>File Integrity Checks</h3>
-                    <p>Check whether file contents have changed.</p>
-                </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h3>File Integrity Checks</h3>
+              <p>Check whether file contents have changed.</p>
             </div>
+          </div>
         </div>
 
         <div class="security-note">
-            <span class="lock-icon">◆</span>
-            <span>Built with confidentiality and file integrity in mind.</span>
+          <span class="lock-icon">◆</span>
+          <span>Built with confidentiality and file integrity in mind.</span>
         </div>
-    </section>
+      </section>
 
-    <section class="login-section">
-
+      <section class="login-section">
         <div class="login-card">
+          <div class="login-card-header">
+            <div class="login-shield">🛡</div>
+            <div class="login-label">SECURE ACCESS</div>
 
-            <div class="login-card-header">
-                <div class="login-shield">🛡</div>
-                <div class="login-label">SECURE ACCESS</div>
+            <h2 id="formTitle">Welcome back</h2>
+            <p id="formSubtitle">
+              Sign in to continue to your SecureXShare workspace.
+            </p>
+          </div>
 
-                <h2 id="formTitle">Welcome back</h2>
-                <p id="formSubtitle">
-                    Sign in to continue to your SecureXShare workspace.
-                </p>
+          <form id="authForm">
+            <div class="form-group" id="usernameGroup" hidden>
+              <label for="username">Username</label>
+              <div class="input-wrapper">
+                <span class="input-icon">♙</span>
+                <input
+                  type="text"
+                  id="username"
+                  placeholder="Choose a username"
+                  autocomplete="username"
+                />
+              </div>
             </div>
 
-            <form id="authForm">
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">✉</span>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
 
-                <div class="form-group" id="usernameGroup" hidden>
-                    <label for="username">Username</label>
-                    <div class="input-wrapper">
-                        <span class="input-icon">♙</span>
-                        <input
-                            type="text"
-                            id="username"
-                            placeholder="Choose a username"
-                            autocomplete="username"
-                        >
-                    </div>
-                </div>
+            <div class="form-group">
+              <div class="password-label-row">
+                <label for="password">Password</label>
+              </div>
 
-                <div class="form-group">
-                    <label for="email">Email address</label>
-                    <div class="input-wrapper">
-                        <span class="input-icon">✉</span>
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="you@example.com"
-                            autocomplete="email"
-                            required
-                        >
-                    </div>
-                </div>
+              <div class="input-wrapper">
+                <span class="input-icon">♙</span>
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
 
-                <div class="form-group">
-                    <div class="password-label-row">
-                        <label for="password">Password</label>
-                    </div>
-
-                    <div class="input-wrapper">
-                        <span class="input-icon">♙</span>
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            id="togglePassword"
-                        >Show</button>
-                    </div>
-                </div>
-
-                <div class="form-options" id="loginOptions">
-                    <label class="remember-option">
-                        <input type="checkbox" id="remember">
-                        <span>Remember me</span>
-                    </label>
-                    <a href="#help" class="text-link">Need help?</a>
-                </div>
-
-                <button type="submit" class="login-button" id="submitButton">
-                    Sign In <span>→</span>
+                <button
+                  type="button"
+                  class="toggle-password"
+                  id="togglePassword"
+                >
+                  Show
                 </button>
-
-                <p class="form-message" id="formMessage" role="status"
-                   aria-live="polite"></p>
-
-            </form>
-
-            <div class="login-divider">
-                <span></span>
-                <p>SECUREXSHARE</p>
-                <span></span>
+              </div>
             </div>
 
-            <p class="signup-text">
-                <span id="switchText">New to SecureXShare?</span>
-                <a href="#signup" class="text-link" id="switchMode">
-                    Create an account
-                </a>
-            </p>
+            <div class="form-options" id="loginOptions">
+              <label class="remember-option">
+                <input type="checkbox" id="remember" />
+                <span>Remember me</span>
+              </label>
+              <a href="#help" class="text-link">Need help?</a>
+            </div>
 
-            <p class="demo-notice" id="connectionStatus">
-                Connecting to SecureXShare...
-            </p>
+            <button type="submit" class="login-button" id="submitButton">
+              Sign In <span>→</span>
+            </button>
 
+            <p
+              class="form-message"
+              id="formMessage"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+
+          <div class="login-divider">
+            <span></span>
+            <p>SECUREXSHARE</p>
+            <span></span>
+          </div>
+
+          <p class="signup-text">
+            <span id="switchText">New to SecureXShare?</span>
+            <a href="index.html" class="text-link" id="switchMode">
+              Create an account
+            </a>
+          </p>
+
+          <p class="demo-notice" id="connectionStatus">
+            Connecting to SecureXShare...
+          </p>
         </div>
 
         <div class="login-footer">
-            <span class="footer-dot"></span>
-            Your workspace starts here
+          <span class="footer-dot"></span>
+          Your workspace starts here
         </div>
+      </section>
+    </main>
 
-    </section>
-</main>
+    <footer class="page-footer">
+      <span>© 2026 SecureXShare</span>
+      <span>Security in every transfer. Visibility in every action.</span>
+    </footer>
 
-<footer class="page-footer">
-    <span>© 2026 SecureXShare</span>
-    <span>Security in every transfer. Visibility in every action.</span>
-</footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const API_URL = "http://127.0.0.1:5000";
 
-<script>
-const API_URL = "http://127.0.0.1:5000";
+        const authForm = document.getElementById("authForm");
+        const formMessage = document.getElementById("formMessage");
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
 
-const authForm = document.getElementById("authForm");
-const formMessage = document.getElementById("formMessage");
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
+        const usernameGroup = document.getElementById("usernameGroup");
+        const usernameInput = document.getElementById("username");
 
-const usernameGroup = document.getElementById("usernameGroup");
-const usernameInput = document.getElementById("username");
+        const formTitle = document.getElementById("formTitle");
+        const formSubtitle = document.getElementById("formSubtitle");
+        const submitButton = document.getElementById("submitButton");
+        const switchMode = document.getElementById("switchMode");
+        const switchText = document.getElementById("switchText");
+        const loginOptions = document.getElementById("loginOptions");
+        const connectionStatus = document.getElementById("connectionStatus");
 
-const formTitle = document.getElementById("formTitle");
-const formSubtitle = document.getElementById("formSubtitle");
-const submitButton = document.getElementById("submitButton");
-const switchMode = document.getElementById("switchMode");
-const switchText = document.getElementById("switchText");
-const loginOptions = document.getElementById("loginOptions");
-const connectionStatus = document.getElementById("connectionStatus");
+        let isSignup = false;
 
-let isSignup = false;
-
-function showMessage(message) {
-    formMessage.textContent = message;
-    formMessage.classList.add("visible");
-}
-
-function setMode(signup) {
-    isSignup = signup;
-
-    authForm.reset();
-    formMessage.textContent = "";
-    formMessage.classList.remove("visible");
-
-    usernameGroup.hidden = !signup;
-    usernameInput.required = signup;
-    loginOptions.hidden = signup;
-
-    formTitle.textContent = signup ? "Create account" : "Welcome back";
-
-    formSubtitle.textContent = signup
-        ? "Create your SecureXShare account."
-        : "Sign in to continue to your SecureXShare workspace.";
-
-    submitButton.innerHTML = signup
-        ? 'Create Account <span>→</span>'
-        : 'Sign In <span>→</span>';
-
-    switchText.textContent = signup
-        ? "Already have an account?"
-        : "New to SecureXShare?";
-
-    switchMode.textContent = signup
-        ? "Sign in"
-        : "Create an account";
-
-    switchMode.href = signup ? "#login" : "#signup";
-
-    passwordInput.autocomplete = signup
-        ? "new-password"
-        : "current-password";
-
-    passwordInput.type = "password";
-    togglePassword.textContent = "Show";
-}
-
-switchMode.addEventListener("click", function(event) {
-    event.preventDefault();
-    setMode(!isSignup);
-});
-
-togglePassword.addEventListener("click", function() {
-    const show = passwordInput.type === "password";
-    passwordInput.type = show ? "text" : "password";
-    togglePassword.textContent = show ? "Hide" : "Show";
-});
-
-authForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    formMessage.classList.remove("visible");
-    submitButton.disabled = true;
-
-    const email = document.getElementById("email").value.trim();
-    const password = passwordInput.value;
-
-    const endpoint = isSignup ? "/api/register" : "/api/login";
-
-    const payload = isSignup
-        ? {
-            username: usernameInput.value.trim(),
-            email: email,
-            password: password
+        function showMessage(message) {
+          formMessage.textContent = message;
+          formMessage.classList.add("visible");
         }
-        : {
-            email: email,
-            password: password
-        };
 
-    try {
-        const response = await fetch(API_URL + endpoint, {
-            method: "POST",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload)
+        function setMode(signup) {
+          isSignup = signup;
+
+          authForm.reset();
+          formMessage.textContent = "";
+          formMessage.classList.remove("visible");
+
+          usernameGroup.hidden = !signup;
+          usernameInput.required = signup;
+          loginOptions.hidden = signup;
+
+          formTitle.textContent = signup ? "Create account" : "Welcome back";
+
+          formSubtitle.textContent = signup
+            ? "Create your SecureXShare account."
+            : "Sign in to continue to your SecureXShare workspace.";
+
+          submitButton.innerHTML = signup
+            ? "Create Account <span>→</span>"
+            : "Sign In <span>→</span>";
+
+          switchText.textContent = signup
+            ? "Already have an account?"
+            : "New to SecureXShare?";
+
+          switchMode.textContent = signup ? "Sign in" : "Create an account";
+
+          switchMode.href = signup ? "sign_in.html" : "index.html";
+
+          passwordInput.autocomplete = signup
+            ? "new-password"
+            : "current-password";
+
+          passwordInput.type = "password";
+          togglePassword.textContent = "Show";
+        }
+
+        switchMode.addEventListener("click", function (event) {
+          event.preventDefault();
+          setMode(!isSignup);
         });
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            showMessage(data.error || "Something went wrong.");
-            return;
-        }
-
-        if (isSignup) {
-            showMessage("Account created successfully! You can now sign in.");
-            setMode(false);
-            document.getElementById("email").value = email;
-            showMessage("Account created successfully! Please sign in.");
-        } else {
-            window.location.href = "dashboard.html";
-        }
-
-    } catch (error) {
-        showMessage(
-            "Cannot connect to the backend. Check whether Flask is running."
-        );
-    } finally {
-        submitButton.disabled = false;
-    }
-});
-
-async function checkBackend() {
-    try {
-        const response = await fetch(API_URL + "/api/health", {
-            credentials: "include"
+        togglePassword.addEventListener("click", function () {
+          const show = passwordInput.type === "password";
+          passwordInput.type = show ? "text" : "password";
+          togglePassword.textContent = show ? "Hide" : "Show";
         });
 
-        if (!response.ok) {
-            throw new Error("Backend unavailable");
+        // LOGIN AND REGISTRATION
+        authForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          console.log("LOGIN FORM SUBMITTED");
+
+          submitButton.disabled = true;
+          formMessage.classList.remove("visible");
+
+          const email = document.getElementById("email").value.trim();
+          const password = passwordInput.value;
+
+          const endpoint = isSignup ? "/api/register" : "/api/login";
+
+          const payload = isSignup
+            ? {
+                username: usernameInput.value.trim(),
+                email: email,
+                password: password,
+              }
+            : {
+                email: email,
+                password: password,
+              };
+
+          try {
+            console.log("Requesting CSRF token...");
+
+            const csrfResponse = await fetch(API_URL + "/api/csrf-token", {
+              method: "GET",
+              credentials: "include",
+            });
+
+            const csrfData = await csrfResponse.json();
+
+            console.log("CSRF response:", csrfResponse.status);
+
+            if (!csrfResponse.ok || !csrfData.csrf_token) {
+              throw new Error("Unable to obtain CSRF token.");
+            }
+
+            console.log("Sending authentication request...");
+
+            const response = await fetch(API_URL + endpoint, {
+              method: "POST",
+              credentials: "include",
+              headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfData.csrf_token,
+              },
+              body: JSON.stringify(payload),
+            });
+
+            const data = await response.json();
+
+            console.log("Login response:", response.status, data);
+
+            if (!response.ok) {
+              showMessage(data.error || "Authentication failed.");
+              return;
+            }
+
+            if (isSignup) {
+              setMode(false);
+              document.getElementById("email").value = email;
+
+              showMessage("Account created successfully. Please sign in.");
+            } else {
+              window.location.href = "Dashboard.html";
+            }
+          } catch (error) {
+            console.error("Authentication error:", error);
+            showMessage(error.message || "Unable to connect to backend.");
+          } finally {
+            submitButton.disabled = false;
+          }
+        });
+
+        // BACKEND CONNECTION STATUS
+        async function checkBackend() {
+          try {
+            const response = await fetch(API_URL + "/api/health", {
+              credentials: "include",
+            });
+
+            if (!response.ok) {
+              throw new Error("Backend unavailable");
+            }
+
+            connectionStatus.textContent = "Backend connected";
+          } catch (error) {
+            connectionStatus.textContent = "Backend connection unavailable";
+            console.error("Backend health check:", error);
+          }
         }
 
-        connectionStatus.textContent = "Backend connected";
-    } catch {
-        connectionStatus.textContent =
-            "Backend connection unavailable";
-    }
-}
+        checkBackend();
+
+        console.log("SECUREXSHARE JAVASCRIPT INITIALIZED");
+      });
+    </script>
+  </body>
+</html>

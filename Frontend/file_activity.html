@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SecureXShare file activity monitoring dashboard.">
+  <title>SecureXShare — File Activity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="file_activity.css">
+  <script src="file_activity.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="Dashboard.html" aria-label="SecureXShare overview">
+        <span class="brand-mark">⌑</span>
+        <span>SecureX<span class="brand-light">Share</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE <span>SECURE</span></div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="Dashboard.html"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="Dashboard.html#activity"><span class="nav-icon">⇄</span>Transfers</a>
+        <a class="nav-link active" href="file_activity.html" aria-current="page"><span class="nav-icon">▤</span>File activity</a>
+        <a class="nav-link" href="Dashboard.html#alerts"><span class="nav-icon">♧</span>Security alerts</a>
+        <a class="nav-link" href="Dashboard.html#network"><span class="nav-icon">⌘</span>Network monitor</a>
+        <a class="nav-link" href="Dashboard.html#systemStatus"><span class="nav-icon">◉</span>System status</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-status">
+          <span class="status-orb" id="sidebarStatusOrb"></span>
+          <div><strong id="sidebarConnection">Checking connection</strong><small>SecureXShare API</small></div>
+        </div>
+        <a class="nav-link settings-link" href="Dashboard.html#settings"><span class="nav-icon">⚙</span>Settings</a>
+        <div class="profile">
+          <div class="avatar">SX</div>
+          <div><strong>SecureXShare</strong><small>File monitoring</small></div>
+          <span class="profile-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">SecureXShare <span>/</span><strong>File activity</strong></div>
+        <div class="top-actions">
+          <span class="connection-pill" id="connectionPill"><i></i><span id="connectionText">CONNECTING</span></span>
+          <button class="icon-button" id="refreshButton" title="Refresh activity" aria-label="Refresh activity">↻</button>
+          <div class="avatar small-avatar">SX</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">SECURITY OPERATIONS / FILE MONITORING</p>
+          <h1>File Activity</h1>
+          <p class="subheading">Track file transfers and review the latest activity across your SecureXShare workspace.</p>
+        </div>
+        <button class="button primary" id="exportButton"><span>↓</span> Export activity</button>
+      </section>
+
+      <section class="status-strip">
+        <div class="status-strip-icon">⌁</div>
+        <div><strong>Live activity feed</strong><p id="feedMessage">Connecting to the SecureXShare backend to retrieve transfer history.</p></div>
+        <span class="updated-label">LAST UPDATED <b id="lastUpdated">—</b></span>
+      </section>
+
+      <section class="kpi-grid" aria-label="File activity metrics">
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Total activities</span><span class="kpi-icon cyan">▤</span></div>
+          <div class="kpi-value" id="totalActivities">—</div>
+          <div class="kpi-foot"><span>Transfer history</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Files sent</span><span class="kpi-icon blue">↗</span></div>
+          <div class="kpi-value" id="sentActivities">—</div>
+          <div class="kpi-foot"><span>Outgoing transfers</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Files received</span><span class="kpi-icon green">↙</span></div>
+          <div class="kpi-value" id="receivedActivities">—</div>
+          <div class="kpi-foot"><span>Incoming transfers</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Unsuccessful</span><span class="kpi-icon orange">!</span></div>
+          <div class="kpi-value" id="unsuccessfulActivities">—</div>
+          <div class="kpi-foot"><span>Failed or cancelled</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel activity-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">TRANSFER RECORDS</span><h2>Activity history</h2><p>Search and filter actual file transfer records from the backend.</p></div>
+            <span class="record-count" id="recordCount">0 RECORDS</span>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search file, user or status..." aria-label="Search file activity"></label>
+            <select id="directionFilter" aria-label="Filter by direction">
+              <option value="all">All directions</option>
+              <option value="sent">Sent</option>
+              <option value="received">Received</option>
+            </select>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>FILE</th><th>OTHER USER</th><th>DIRECTION</th><th>DATE &amp; TIME</th><th>SIZE</th><th>STATUS</th></tr></thead>
+              <tbody id="activityRows">
+                <tr><td colspan="6" class="loading-cell">Connecting to backend…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>No file activity matches these filters.</div>
+          <div class="table-footer"><span id="showingCount">Showing 0 records</span><button class="text-button" id="clearFilters">Clear filters</button></div>
+        </article>
+
+        <aside class="side-column">
+          <article class="panel pulse-panel">
+            <div class="panel-heading"><div><span class="section-kicker">ACTIVITY PULSE</span><h2>Last 7 days</h2><p>Transfers grouped by day</p></div><span class="pulse-mark">◌</span></div>
+            <div class="week-chart" id="weekChart" aria-label="File transfers over the last seven days">
+              <div class="chart-empty">Waiting for transfer history</div>
+            </div>
+            <div class="chart-caption"><span><i></i> Recorded transfers</span><b id="weeklyTotal">—</b></div>
+          </article>
+
+          <article class="panel timeline-panel">
+            <div class="panel-heading"><div><span class="section-kicker">LATEST EVENTS</span><h2>Recent timeline</h2><p>Most recent transfer records</p></div></div>
+            <div class="timeline" id="timeline">
+              <div class="timeline-empty">Recent activity will appear here.</div>
+            </div>
+          </article>
+
+          <article class="integrity-card">
+            <div class="integrity-icon">⌑</div>
+            <div><strong>SecureXShare monitoring</strong><p>Activity shown here is retrieved from your authenticated backend session.</p></div>
+          </article>
+        </aside>
+      </section>
+
+      <footer class="footer-note"><span>SECUREXSHARE <i>·</i> FILE ACTIVITY MONITOR</span><span>Data is refreshed automatically every 30 seconds.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

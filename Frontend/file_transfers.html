@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SecureXShare file transfer dashboard">
+  <title>SecureXShare — File Transfers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="file_transfers.css">
+  <script src="file_transfers.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="Dashboard.html" aria-label="SecureXShare home">
+        <span class="brand-mark">⌑</span>
+        <span>SecureX<span class="brand-light">Share</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE <span>DEMO</span></div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="Dashboard.html"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link active" href="file_transfers.html"><span class="nav-icon">⇄</span>Transfers</a>
+        <a class="nav-link" href="file_activity.html"><span class="nav-icon">▤</span>File activity</a>
+        <a class="nav-link" href="Dashboard.html#alerts"><span class="nav-icon">♧</span>Security alerts</a>
+        <a class="nav-link" href="Dashboard.html#network"><span class="nav-icon">⌘</span>Network monitor</a>
+        <a class="nav-link" href="Dashboard.html#systemStatus"><span class="nav-icon">◉</span>System status</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="security-card">
+          <div class="security-card-head"><span class="pulse-dot"></span> SECURE CHANNEL</div>
+          <strong>Encrypted transfer</strong>
+          <small>Transfer activity is loaded from your SecureXShare backend.</small>
+        </div>
+        <a class="nav-link" href="Dashboard.html#settings"><span class="nav-icon">⚙</span>Settings</a>
+        <div class="profile">
+          <div class="avatar">SX</div>
+          <div><strong>SecureXShare</strong><small>Workspace</small></div>
+          <span class="profile-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">SecureXShare <span>/</span> <strong>File Transfers</strong></div>
+        <div class="top-actions">
+          <div class="connection-pill" id="connectionPill"><i></i><span id="connectionText">Checking backend</span></div>
+          <button class="icon-button" id="refreshButton" title="Refresh transfers" aria-label="Refresh transfers">↻</button>
+          <div class="avatar small-avatar">SX</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">SECUREXSHARE / TRANSFER OPERATIONS</p>
+          <h1>File Transfers</h1>
+          <p class="subheading">Track incoming and outgoing files across your secure workspace.</p>
+        </div>
+        <button class="button primary" id="newTransferButton"><span>＋</span> New transfer</button>
+      </section>
+
+      <section class="status-strip">
+        <div class="status-copy">
+          <span class="section-kicker">TRANSFER NETWORK</span>
+          <strong><span class="pulse-dot"></span> Live transfer overview</strong>
+          <small id="lastUpdated">Waiting for first data sync</small>
+        </div>
+        <div class="status-meta">
+          <span class="meta-label">AUTO REFRESH</span>
+          <strong>30 SEC</strong>
+        </div>
+        <div class="status-meta">
+          <span class="meta-label">DATA SOURCE</span>
+          <strong>BACKEND API</strong>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Transfer statistics">
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Total transfers</span><span class="kpi-icon cyan">⇄</span></div>
+          <div class="kpi-value" id="totalTransfers">—</div>
+          <div class="kpi-foot"><span class="mini-dot cyan-dot"></span> All available records</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Outgoing</span><span class="kpi-icon blue">↗</span></div>
+          <div class="kpi-value" id="sentTransfers">—</div>
+          <div class="kpi-foot"><span class="mini-dot blue-dot"></span> Files sent by you</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Incoming</span><span class="kpi-icon green">↙</span></div>
+          <div class="kpi-value" id="receivedTransfers">—</div>
+          <div class="kpi-foot"><span class="mini-dot green-dot"></span> Files shared with you</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Needs attention</span><span class="kpi-icon orange">!</span></div>
+          <div class="kpi-value" id="attentionTransfers">—</div>
+          <div class="kpi-foot"><span class="mini-dot orange-dot"></span> Pending or unsuccessful</div>
+        </article>
+      </section>
+
+      <section class="transfer-layout">
+        <article class="panel transfer-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">TRANSFER QUEUE</span><h2>Transfer activity</h2><p>Incoming and outgoing file transfers from your account</p></div>
+            <button class="button secondary small-button" id="exportButton">↓ Export CSV</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search file or user..." autocomplete="off"></div>
+            <select id="directionFilter" aria-label="Filter transfer direction">
+              <option value="all">All directions</option><option value="sent">Outgoing</option><option value="received">Incoming</option>
+            </select>
+            <select id="statusFilter" aria-label="Filter transfer status">
+              <option value="all">All statuses</option><option value="completed">Completed</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>FILE</th><th>CONTACT</th><th>DIRECTION</th><th>DATE</th><th>SIZE</th><th>STATUS</th><th>ACTION</th></tr></thead>
+              <tbody id="transferRows">
+                <tr><td colspan="7"><div class="loading-state"><span class="loader"></span> Loading transfer records...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">⇄</div><strong>No transfer records found</strong>
+            <p>Try changing your filters or refresh the transfer list.</p>
+          </div>
+          <div class="table-footer"><span id="recordCount">0 records</span><span>Showing available backend records</span></div>
+        </article>
+
+        <aside class="right-column">
+          <article class="panel direction-panel">
+            <div class="panel-heading"><div><span class="section-kicker">TRAFFIC DISTRIBUTION</span><h2>Transfer direction</h2></div></div>
+            <div class="direction-visual">
+              <div class="donut" id="directionDonut"><div><strong id="directionTotal">—</strong><small>TRANSFERS</small></div></div>
+              <div class="legend">
+                <div><i class="legend-dot sent-dot"></i><span>Outgoing</span><strong id="sentLegend">—</strong></div>
+                <div><i class="legend-dot received-dot"></i><span>Incoming</span><strong id="receivedLegend">—</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel recent-panel">
+            <div class="panel-heading"><div><span class="section-kicker">LATEST EVENTS</span><h2>Recent transfers</h2></div></div>
+            <div class="recent-list" id="recentList">
+              <div class="recent-empty">Transfer events will appear here when backend records are available.</div>
+            </div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel send-panel" id="sendPanel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">INITIATE A TRANSFER</span><h2>Send a file</h2><p>Choose a file and enter the recipient's SecureXShare user ID.</p></div>
+          <span class="secure-tag"><span class="pulse-dot"></span> SECURE WORKFLOW</span>
+        </div>
+        <form id="sendForm">
+          <label class="field"><span>RECIPIENT USER ID</span><input id="recipientId" name="recipient_id" type="text" placeholder="e.g. SXS-USR-XXXXXXXX" required></label>
+          <label class="field file-field"><span>SELECT FILE</span><input id="fileInput" name="file" type="file" required><small id="selectedFile">No file selected</small></label>
+          <button class="button primary send-button" id="sendButton" type="submit">↗ Upload &amp; send file</button>
+        </form>
+        <p class="form-note">The send workflow uses your existing upload and transfer APIs. If your backend expects different field names, update the two marked request fields in <code>file_transfers.js</code>.</p>
+      </section>
+
+      <footer class="page-footer"><span>SECUREXSHARE</span><span>FILE TRANSFER CONTROL / END-TO-END WORKSPACE</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
